@@ -1,8 +1,8 @@
 class Yabai < Formula
   desc "A tiling window manager for macOS based on binary space partitioning."
   homepage "https://github.com/Christian-SC26/yabai"
-  url "https://github.com/Christian-SC26/yabai/releases/download/v7.4.0/yabai-v7.4.0.tar.gz"
-  sha256 "6e9b9661d6961debb9db38a866406adf795c831f1bd0a7936040cd745aa82ebc"
+  url "https://github.com/Christian-SC26/yabai/releases/download/v7.5.0/yabai-v7.5.0.tar.gz"
+  sha256 "ed0475420f492aa8438d5af1946f08c24404ebe39b4d3173fcbe78a4c7f9fc13"
   head "https://github.com/Christian-SC26/yabai.git"
 
   resource "icon" do
