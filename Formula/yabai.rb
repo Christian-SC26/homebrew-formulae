@@ -51,22 +51,27 @@ class Yabai < Formula
     end
   end
 
-  def post_install
-    icon_path = pkgshare/"icon/icon-512px@2x.png"
-    target_bin = bin/"yabai"
-    return unless File.exist?(icon_path) && File.exist?(target_bin)
-
-    system "chmod", "+w", target_bin
-    system "/usr/bin/swift", "-e", <<~SWIFT, icon_path.to_s, target_bin.to_s
-      import AppKit
-      if CommandLine.arguments.count >= 3,
-         let img = NSImage(contentsOfFile: CommandLine.arguments[1]) {
-        _ = NSWorkspace.shared.setIcon(img, forFile: CommandLine.arguments[2], options: [])
-      }
-    SWIFT
-    system "chmod", "-w", target_bin
-  rescue => e
-    opoo "yabai: unable to set custom application icon: \#{e.message}"
+  post_install_steps do
+    if_path_exists "icon/icon-512px@2x.png", base: :pkgshare do
+      set_permissions "yabai", "u+w", base: :bin, recursive: false
+      run "/usr/bin/swift",
+          args:           [
+            "-e",
+            <<~SWIFT,
+              import AppKit
+              if CommandLine.arguments.count >= 3,
+                 let img = NSImage(contentsOfFile: CommandLine.arguments[1]) {
+                _ = NSWorkspace.shared.setIcon(img, forFile: CommandLine.arguments[2], options: [])
+              }
+            SWIFT
+            "{{pkgshare}}/icon/icon-512px@2x.png",
+            "{{bin}}/yabai",
+          ],
+          must_succeed:   false,
+          writable_paths: ["yabai"],
+          writable_base:  :bin
+      set_permissions "yabai", "u-w", base: :bin, recursive: false
+    end
   end
 
   def caveats
